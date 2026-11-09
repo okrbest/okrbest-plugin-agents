@@ -1,7 +1,7 @@
 {
   "id": "mattermost-ai",
   "name": "Agents",
-  "description": "AI agents that act on your behalf through tools and MCP servers, with a built-in Mattermost MCP server for external AI clients.",
+  "description": "도구와 MCP 서버를 통해 사용자를 대신해 동작하는 AI 에이전트입니다. 외부 AI 클라이언트용 Mattermost MCP 서버를 내장하고 있습니다.",
   "homepage_url": "https://github.com/mattermost/mattermost-plugin-agents",
   "support_url": "https://github.com/mattermost/mattermost-plugin-agents/issues",
   "release_notes_url": "https://github.com/mattermost/mattermost-plugin-agents/releases",
