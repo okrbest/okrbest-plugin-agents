@@ -1,41 +1,17 @@
 # upstream-master 미반영 커밋 목록
 
-`master`에 반영되지 않은 `upstream-master`(mattermost/mattermost-plugin-agents) 커밋 목록 (오래된 순).
+`sync/upstream-20261214`에 반영되지 않은 `upstream-master`(mattermost/mattermost-plugin-agents) 커밋 목록 (오래된 순).
 `/speckit-sync` 스킬이 이 목록을 갱신·소비한다. 반영 완료된 커밋은 목록에서 제거된다.
 
-- 갱신일: 2026-12-14 14:53
-- 기준: `git log master..upstream-master` − 처리 완료(cherry-pick/adapt 커밋 본문의 upstream 참조, 하단 부록의 제외·spec 전환)
-- 남은 커밋: 70개
+- 갱신일: 2026-12-14 16:49
+- 기준: `git log sync/upstream-20261214..upstream-master` − 처리 완료(cherry-pick/adapt 커밋 본문의 upstream 참조, 하단 부록의 제외·spec 전환)
+- 남은 커밋: 46개
 
-**마지막 반영 커밋:** `03440cc9` | [Recover LLM responses interrupted by plugin upgrades, restarts and node loss (#1105)](https://github.com/mattermost/mattermost-plugin-agents/commit/03440cc9be0b2eb1375005c59ec2dc1f468403d2) | 2026-11-13
+**마지막 반영 커밋:** `269dba73` | [webapp: regenerate host editor contract snapshot (#1191)](https://github.com/mattermost/mattermost-plugin-agents/commit/269dba732ace84b42cb0ed7d2f36f8a81c23ea34) | 2026-11-17
 
 | 커밋 해시 | 커밋 제목 | 커밋 일자 |
 |---|---|---|
-| ef40206c | [Show pinned skills in the agent empty state (#1195)](https://github.com/mattermost/mattermost-plugin-agents/commit/ef40206c66e89db9487974c433d29cec875ebcaa) | 2026-11-10 |
-| a3ee7ba5 | [Route artifact messages through the server's isolated frame registry (#1169)](https://github.com/mattermost/mattermost-plugin-agents/commit/a3ee7ba56ef403d1a5e30e583596b3d4cd68d4f6) | 2026-11-13 |
-| 3716b8e1 | [\[MM-63642\] Ship an SVG plugin icon (#1204)](https://github.com/mattermost/mattermost-plugin-agents/commit/3716b8e1c870d7dca8c4b645bb92b21955b9c0fa) | 2026-11-13 |
-| da3ba3e9 | [bifrost: let Gemini/Vertex combine native web search with function tools (#1202)](https://github.com/mattermost/mattermost-plugin-agents/commit/da3ba3e99650d695fcecd254d8b26f57ff464908) | 2026-11-13 |
-| ea7138b6 | [\[MM-71628\] Show only created or chatted agents in the sidebar's Your agents (#1189)](https://github.com/mattermost/mattermost-plugin-agents/commit/ea7138b6520da690eaabe2ce84d1073ba3d79bd7) | 2026-11-13 |
-| c922dfa2 | [Keep completed tool rounds visible when reloading a streaming response (#1209)](https://github.com/mattermost/mattermost-plugin-agents/commit/c922dfa22da6fdaf0b8d3eb5afcc0be099449109) | 2026-11-13 |
-| 2fae8211 | [prompts: read the channel when a person's search hits don't address the question (#1210)](https://github.com/mattermost/mattermost-plugin-agents/commit/2fae8211c7bc3db381ab14a9b17034246122598c) | 2026-11-13 |
-| 133bc90f | [fix: keep credentials and query text out of websearch spans and logs (#1206)](https://github.com/mattermost/mattermost-plugin-agents/commit/133bc90fe4f393162a93257627bdab313eb3af4d) | 2026-11-13 |
-| 2aa570f3 | [docs: rewrite the Agents docs by audience and task (#1170)](https://github.com/mattermost/mattermost-plugin-agents/commit/2aa570f3342beec06218be5ad59abd7a68897f2f) | 2026-11-13 |
-| 75c0679e | [docs: fix stale githubSecurityAskTools comment in vetted_tools.go (#1205)](https://github.com/mattermost/mattermost-plugin-agents/commit/75c0679e4ba710d24f73c82f142daf576721ae8a) | 2026-11-13 |
-| 5a5ef7d3 | [prompts: cite the answering post, not the question, in search bar answers (#1211)](https://github.com/mattermost/mattermost-plugin-agents/commit/5a5ef7d3c988d5cb9f6f8663894f604a21d73e3e) | 2026-11-13 |
-| c3c841d9 | [ci: write release notes after the release is published (#1186)](https://github.com/mattermost/mattermost-plugin-agents/commit/c3c841d93369599efc3cc6d9aab8d70eba5fb883) | 2026-11-13 |
-| 89782e61 | [e2e: wait for the first reply text before asserting its length in channel analysis integration spec (#1187)](https://github.com/mattermost/mattermost-plugin-agents/commit/89782e6190f68e2ac6fd3fc98819146b7f14e00d) | 2026-11-13 |
-| 4f3f40bf | [webapp: list a new chat in the sidebar while its first reply streams (#1185)](https://github.com/mattermost/mattermost-plugin-agents/commit/4f3f40bf25870e57326605209bfbf2416dfa642a) | 2026-11-13 |
-| 2adeef67 | [webapp: render opaque IDs in tool calls as human-readable names (#1176)](https://github.com/mattermost/mattermost-plugin-agents/commit/2adeef679975535b0f9dcdc4b21e0d502d935074) | 2026-11-13 |
-| 742a8557 | [Fix startup races between the Agents plugin and plugin MCP servers (#1139)](https://github.com/mattermost/mattermost-plugin-agents/commit/742a855776041408c1a1907012a1498d6f30a802) | 2026-11-13 |
-| a8814a75 | [\[MM-71894\] Let system admins see and assign MCP servers whose access policy denies them (#1213)](https://github.com/mattermost/mattermost-plugin-agents/commit/a8814a75343ae778e3b488d89cb6dcb94cf9085b) | 2026-11-16 |
-| 0532c46c | [MM-71650: update meeting transcription handling (#1194)](https://github.com/mattermost/mattermost-plugin-agents/commit/0532c46c726988ac96e509cdab9d589fdb1bf95f) | 2026-11-16 |
-| eb9ee6d7 | [fix: keep Gemini web-search answers from folding into tool activity (#1212)](https://github.com/mattermost/mattermost-plugin-agents/commit/eb9ee6d75709800dbd949dc12fc15a8c564defe9) | 2026-11-16 |
-| c9b88be2 | [e2e: tolerate the tool result text rendering twice in the unsafe image test (#1217)](https://github.com/mattermost/mattermost-plugin-agents/commit/c9b88be2bed3a2878063adf45a1c50013a0c6d0a) | 2026-11-17 |
-| 13c014ec | [Add conversation archive to the Agents product view (#1161)](https://github.com/mattermost/mattermost-plugin-agents/commit/13c014ecd3ed1498994db7fc3d0177918407df9d) | 2026-11-17 |
-| 845585f9 | [Recover approved tool runs interrupted by restarts and crashes (#1138)](https://github.com/mattermost/mattermost-plugin-agents/commit/845585f900c1525ee0a367b2d86ad0dedce60145) | 2026-11-17 |
-| 96ecd17c | [Mask stored credentials in the admin config API (#1009)](https://github.com/mattermost/mattermost-plugin-agents/commit/96ecd17ce4d4b6cbcec1abcd2a9173759b4e85e1) | 2026-11-17 |
 | 545d87e5 | [fix: refetch a remounted post's streaming turn instead of waiting for the stale timer (#1221)](https://github.com/mattermost/mattermost-plugin-agents/commit/545d87e581e39fb5522dad5fd5dd31d3e04a935d) | 2026-11-18 |
-| 269dba73 | [webapp: regenerate host editor contract snapshot (#1191)](https://github.com/mattermost/mattermost-plugin-agents/commit/269dba732ace84b42cb0ed7d2f36f8a81c23ea34) | 2026-11-17 |
 | be33ec82 | [fix: don't render the answer twice while the end refetch is pending (#1222)](https://github.com/mattermost/mattermost-plugin-agents/commit/be33ec820e1aff77de89f5b3ba54c41e57d402d2) | 2026-11-18 |
 | 6311e067 | [test: expect the one mount refetch in the heartbeating approved-call test (#1233)](https://github.com/mattermost/mattermost-plugin-agents/commit/6311e067b78349ce1ff302f97b9ee6da5b8c6cc9) | 2026-11-18 |
 | eef37e89 | [Let HTML artifacts download files, and tell the model what artifacts can't do (#1218)](https://github.com/mattermost/mattermost-plugin-agents/commit/eef37e8926dd0e3b031f83e80cd75e0c1421b08e) | 2026-11-19 |
@@ -93,6 +69,8 @@
 |---|---|---|
 
 | 03440cc9 | [Recover LLM responses interrupted by plugin upgrades, restarts and node loss (#1105)](https://github.com/mattermost/mattermost-plugin-agents/commit/03440cc9be0b2eb1375005c59ec2dc1f468403d2) | specs/002-stream-recovery |
+
+| 13c014ec | [Add conversation archive to the Agents product view (#1161)](https://github.com/mattermost/mattermost-plugin-agents/commit/13c014ecd3ed1498994db7fc3d0177918407df9d) | specs/003-conversation-archive |
 
 ## Mattermost 비공개 사설 모듈 커밋
 
