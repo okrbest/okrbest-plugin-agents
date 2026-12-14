@@ -19,9 +19,12 @@ jobs:
         with:
           persist-credentials: false
       # These dependency-free scripts use the Node.js supplied by the hosted runner.
+      # Project wiring check: verifies this repo's current agent integration state.
       - run: node .specify/scripts/check-workflow-wiring.mjs
+      # workflow-env unit test: fast sanity check for the env parser itself.
       - run: node .specify/scripts/tests/workflow-env.test.mjs
-      - run: node .specify/scripts/tests/workflow-wiring.test.mjs
-      - run: node .specify/scripts/tests/upgrade-integrations.test.mjs
+      # agent-setup check: confirms each agent surface has all required skills installed.
       - run: node .specify/scripts/tests/agent-setup.test.mjs
-      - run: node .specify/scripts/tests/upstream-sync.test.mjs
+      # workflow-wiring.test.mjs, upgrade-integrations.test.mjs, upstream-sync.test.mjs
+      # are spec-workflow tool self-tests (not this project's config checks).
+      # Run them locally when upgrading spec-workflow, not on every PR.
