@@ -19,9 +19,14 @@
         ],
         "zed": [
           "speckit.agent-context.update"
+        ],
+        "cursor-agent": [
+          "speckit.agent-context.update"
         ]
       },
-      "registered_skills": [],
+      "registered_skills": [
+        "speckit-agent-context-update"
+      ],
       "installed_at": "2026-11-08T22:55:03.290249+00:00"
     }
   }

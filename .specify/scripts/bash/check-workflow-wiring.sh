@@ -39,7 +39,7 @@ cd "$REPO_ROOT" || exit 2
 # 검사 대상 surface — 새 에이전트를 추가하면 여기에 한 줄 넣는다
 SURFACES=(".claude" ".agents" ".cursor")
 
-WIRING_MARKER="okrbest-wiring: v1"
+WIRING_MARKER="spec-workflow v1.5.0: project"
 
 FAIL=0
 PASS=0
@@ -90,30 +90,23 @@ for s in "${SURFACES[@]}"; do
     f="$s/skills/speckit-implement/SKILL.md"
     [ -f "$f" ] || continue
 
-    # 원본의 빠져나갈 구멍 — 남아 있으면 실패
-    if grep -q 'Follow TDD approach.*Execute test tasks before' "$f"; then
-        bad "$f: 원본 TDD 문장이 남아 있다" "실패 출력을 요구하는 문장으로 교체한다"
+    # spec-workflow v1.5.0 preset 기반 — 프리셋이 세 항목을 주입한다
+    if grep -q 'test-driven-development' "$f"; then
+        ok "$f: TDD 규율 참조 있음"
     else
-        ok "$f: TDD 문장 교체됨"
+        bad "$f: TDD 규율(test-driven-development) 참조 없음" "preset:project-workflow implementation.md 를 확인한다"
     fi
 
-    if grep -q 'Tests before code.*If you need to' "$f"; then
-        bad "$f: 'If you need to' 면제 조항이 남아 있다" "tasks.md가 지정한 모든 쌍에 적용한다로 바꾼다"
+    if grep -q 'verification-before-completion' "$f"; then
+        ok "$f: verification-before-completion 참조 있음 (quickstart.md + SC 검사 포함)"
     else
-        ok "$f: 면제 조항 제거됨"
+        bad "$f: verification-before-completion 참조 없음" "preset:project-workflow implementation.md 를 확인한다"
     fi
 
-    # quickstart.md 소비 단계 — 읽기(Read quickstart)만 있고 검증에 안 쓰이면 실패
-    if grep -q '종단 검증' "$f"; then
-        ok "$f: quickstart.md 소비 단계 있음"
-    else
-        bad "$f: quickstart.md를 읽기만 하고 쓰지 않는다" "9. Completion validation에 종단 검증을 넣는다"
-    fi
-
-    if grep -q '기준선' "$f"; then
+    if grep -q 'baseline\|기준선' "$f"; then
         ok "$f: 기준선 측정 지시 있음"
     else
-        bad "$f: 기준선 측정 지시 없음" "회귀는 개수가 아니라 실패 목록 diff로 판정한다"
+        bad "$f: 기준선 측정 지시 없음" "preset:project-workflow implementation.md 에 baseline 문구가 있어야 한다"
     fi
 done
 
@@ -136,18 +129,20 @@ done
 # ---------------------------------------------------------------------------
 section "4. tasks 템플릿에 검증 과제가 고정됐나"
 
+# 검증 과제는 preset append 레이어 또는 base 템플릿 중 하나에 있으면 된다
 TASKS_TEMPLATE=".specify/templates/tasks-template.md"
-if [ -f "$TASKS_TEMPLATE" ]; then
-    for needle in "품질 게이트" "종단 검증" "SC 검증"; do
-        if grep -q "$needle" "$TASKS_TEMPLATE"; then
-            ok "$TASKS_TEMPLATE: '$needle' 과제 있음"
-        else
-            bad "$TASKS_TEMPLATE: '$needle' 과제 없음" "Phase N Polish에 고정한다"
-        fi
+TASKS_PRESET=".specify/presets/project-workflow/templates/tasks.md"
+for needle in "품질 게이트" "종단 검증" "SC 검증"; do
+    found=false
+    for f in "$TASKS_TEMPLATE" "$TASKS_PRESET"; do
+        [ -f "$f" ] && grep -q "$needle" "$f" && found=true && break
     done
-else
-    bad "$TASKS_TEMPLATE 없음"
-fi
+    if [ "$found" = true ]; then
+        ok "tasks 템플릿(base 또는 preset): '$needle' 과제 있음"
+    else
+        bad "tasks 템플릿: '$needle' 과제 없음" "preset/project-workflow/templates/tasks.md에 넣는다"
+    fi
+done
 
 # ---------------------------------------------------------------------------
 section "5. 에이전트 파일이 '자동 아님'을 알리나"
