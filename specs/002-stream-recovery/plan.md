@@ -116,3 +116,27 @@ make check
 - **원본 충돌 가능성**: 없음 (CLEAN 확인)
 - **기준선·게이트**: 위 1단계~4단계 참조
 - **재현성**: `git cherry-pick 03440cc9` 명령 하나로 재현 가능
+
+## 후속 반영: 승인된 도구 실행 복구
+
+**원본 커밋**: [`845585f9`](https://github.com/mattermost/mattermost-plugin-agents/commit/845585f900c1525ee0a367b2d86ad0dedce60145) — Recover approved tool runs interrupted by restarts and crashes (#1138)
+
+`03440cc9`의 복구 범위를 사용자가 승인한 도구 실행까지 넓힌다. 새 마이그레이션은 없고 000015·000016이 추가한 `Status`, `UpdatedAt`, `RunPostID`를 그대로 쓴다. 포크와 겹치는 파일이 없어 원본을 그대로 cherry-pick한다.
+
+- 승인된 도구 실행(`conversations/tool_run.go`)은 턴을 `streaming` 상태로 붙잡고 heartbeat를 보낸다. 노드가 죽으면 복구 스위퍼가 이 턴을 "중단됨"으로 처리한다. 플러그인을 종료하면 실행 중인 도구에 취소를 전달한다.
+- 승인과 결과 공유는 조건부 턴 쓰기로 선점해 두 번 실행되지 않는다.
+- 다른 노드가 같은 포스트를 스트리밍하는 동안에는 재생성을 409로 거부한다.
+- 웹앱은 끊긴 호출을 "Interrupted" 오류로 표시하고, 중단된 호출에는 승인·공유 버튼을 띄우지 않는다. 중단된 결과를 담은 API 요청은 503을 반환한다.
+
+### 검증
+
+```bash
+go test ./conversation/... ./conversations/... ./store/... ./streaming/... ./api/... ./channels/... ./server/... -count=1
+cd webapp && npx jest src/components/llmbot_post src/components/tool_card.test.tsx src/components/tool_decisions.test.ts
+cd webapp && npm run check-types
+make check-style
+```
+
+### 후속 작업
+
+- `webapp/src/i18n/ko.json`에 `ai.tool_call.interrupted` 키를 번역한다.
